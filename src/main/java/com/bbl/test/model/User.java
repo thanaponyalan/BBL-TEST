@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter @Setter
 public class User {
-    private long id;
+    private Long id;
 
     @NotBlank(message = "Name is required")
     private String name;
@@ -22,7 +22,7 @@ public class User {
     private String phone;
     private String website;
 
-    public User(long id, String name, String username, String email, String phone, String website) {
+    public User(Long id, String name, String username, String email, String phone, String website) {
         this.id = id;
         this.name = name;
         this.username = username;
