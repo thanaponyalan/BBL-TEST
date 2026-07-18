@@ -1,5 +1,6 @@
 package com.bbl.test.service;
 
+import com.bbl.test.exception.ResourceNotFoundException;
 import com.bbl.test.model.User;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,13 @@ public class UserService {
 
     public List<User> getUserList() {
         return users;
+    }
+
+    public User getUserById(Long id) {
+        return users.stream()
+                .filter(user -> user.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
 
 }
