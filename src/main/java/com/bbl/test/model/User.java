@@ -9,14 +9,14 @@ import lombok.Setter;
 public class User {
     private long id;
 
-    @NotBlank
+    @NotBlank(message = "Name is required")
     private String name;
 
-    @NotBlank
+    @NotBlank(message = "Username is required")
     private String username;
 
-    @Email
-    @NotBlank
+    @Email(message = "Email format is invalid")
+    @NotBlank(message = "Email is required")
     private String email;
 
     private String phone;
