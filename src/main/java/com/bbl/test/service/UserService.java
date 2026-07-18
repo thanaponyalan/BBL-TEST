@@ -60,4 +60,13 @@ public class UserService {
         return existingUser;
     }
 
+    public void deleteUser(Long id) {
+        User existingUser = users.stream()
+                .filter(user -> user.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+
+        users.remove(existingUser);
+    }
+
 }
