@@ -3,7 +3,9 @@ package com.bbl.test.service;
 import com.bbl.test.exception.ResourceNotFoundException;
 import com.bbl.test.model.User;
 import jakarta.annotation.PostConstruct;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +29,20 @@ public class UserService {
                 .filter(user -> user.getId() == id)
                 .findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+    }
+
+    public User createUser(User user) {
+        boolean exist = users.stream().anyMatch(u -> u.getUsername().equals(user.getUsername()));
+
+        if (exist) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+        }
+
+        long nextId = users.stream().map(User::getId).max(Long::compareTo).orElse(0L) + 1;
+        user.setId(nextId);
+        users.add(user);
+
+        return user;
     }
 
 }
