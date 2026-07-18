@@ -45,4 +45,19 @@ public class UserService {
         return user;
     }
 
+    public User updateUser(Long id, User updatedUser) {
+        User existingUser = users.stream()
+                .filter(user -> user.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+
+        existingUser.setName(updatedUser.getName());
+        existingUser.setUsername(updatedUser.getUsername());
+        existingUser.setEmail(updatedUser.getEmail());
+        existingUser.setPhone(updatedUser.getPhone());
+        existingUser.setWebsite(updatedUser.getWebsite());
+
+        return existingUser;
+    }
+
 }
