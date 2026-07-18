@@ -1,0 +1,24 @@
+package com.bbl.test.service;
+
+import com.bbl.test.model.User;
+import jakarta.annotation.PostConstruct;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class UserService {
+    private final List<User> users = new ArrayList<>();
+
+    @PostConstruct
+    public void init() {
+        users.add(new User(1L, "Leanne Graham", "Bret", "Sincere@april.biz", "1-770-736-8031 x56442", "hildegard.org"));
+        users.add(new User(2L, "Ervin Howell", "Antonette", "Shanna@melissa.tv", "90566-7771", "anastasia.net"));
+    }
+
+    public List<User> getUserList() {
+        return users;
+    }
+
+}
